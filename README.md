@@ -79,8 +79,8 @@
 ### 2. 安装与启动
 
 ```bash
-git clone https://github.com/ywt321/-xt.git
-cd -xt
+git clone https://github.com/ywt321/tg-auto-dm-invite.git
+cd tg-auto-dm-invite
 npm install
 npm start
 ```
