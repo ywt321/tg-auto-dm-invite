@@ -1,0 +1,22 @@
+{
+  "name": "telegram-community-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local and intranet Telegram Bot API community workspace",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check personal-accounts.mjs && node --check personal-accounts.js && node --check personal-chats.mjs && node --check personal-chats.js && node --check publication-history.mjs && node --check personal-publications.js && node --check group-engagement.mjs && node --check group-engagement.js && node --check engagement-tasks.mjs && node --check engagement-tasks.js && node --check notice-content.mjs && node --check personal-notices.js && node --check bulk-invite.mjs && node --check bulk-invite.js && node --check bulk-dm.mjs && node --check bulk-dm.js && node --check community-ui.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "lucide-static": "1.76.0",
+    "qrcode": "1.5.4",
+    "sql.js": "1.17.0",
+    "teleproto": "1.234.0",
+    "yauzl": "3.4.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

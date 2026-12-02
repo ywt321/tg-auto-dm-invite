@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153e34"><title>账号登录 · TG 管家</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:clamp(16px,4vw,64px); background:#f4f6ef; color:#172d28; font:15px/1.6 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif; }
+main { width:min(1060px,100%); display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); overflow:hidden; min-height:min(590px,87vh); background:#fff; border:1px solid #d7dfd4; border-radius:18px; box-shadow:0 20px 64px #263e2410; }
+.brand-panel { position:relative; isolation:isolate; overflow:hidden; padding:clamp(26px,4vw,55px); color:#f4ffe9; background:#153e34; display:flex; flex-direction:column; justify-content:flex-end; }
+.brand-panel:before { content:""; position:absolute; z-index:-1; inset:0; background:radial-gradient(circle,#badca644 1px,transparent 1.3px) 0 0/18px 18px; mask-image:linear-gradient(160deg,#000 40%,transparent 87%); }
+.wordmark { margin:0; font-size:clamp(40px,5vw,70px); line-height:1.05; font-weight:650; letter-spacing:-.055em; }
+.brand-panel p { margin:12px 0 0; color:#c5d9c6; font-size:16px; letter-spacing:.12em; }
+.airspace { position:absolute; z-index:-1; inset:0; overflow:hidden; }
+.orbit { position:absolute; width:110%; height:40%; top:21%; left:-5%; border-radius:50%; border:1px solid #8fb19375; transform:rotate(-30deg); }
+.orbit + .orbit { width:140%; height:54%; top:15%; left:-21%; border-style:dashed; opacity:.65; }
+.fold { position:absolute; width:60%; aspect-ratio:1.52; top:37%; left:53%; transform:translate(-50%,-50%) rotate(-8deg); filter:drop-shadow(0 20px 18px #0a282f40); }
+.fold i { position:absolute; inset:0; }
+.fold i:nth-child(1) { background:#d5f6af; clip-path:polygon(0 36%,100% 0,36% 56%); }
+.fold i:nth-child(2) { background:#77ab91; clip-path:polygon(36% 56%,100% 0,49% 100%); }
+.fold i:nth-child(3) { background:#47826a; clip-path:polygon(49% 100%,52% 65%,100% 0); }
+.fold i:nth-child(4) { background:#edffdb; clip-path:polygon(45% 62%,100% 0,74% 96%); }
+.login-panel { display:flex; flex-direction:column; justify-content:center; padding:clamp(30px,5vw,72px); }
+h1 { margin:0 0 24px; font-size:clamp(28px,3vw,38px); line-height:1.25; letter-spacing:-.035em; }
+.login-panel > p { color:#52665b; margin:-10px 0 21px; font-size:14px; }
+label { display:grid; gap:7px; margin-bottom:16px; color:#324b3e; font-size:14px; font-weight:600; }
+input,button { font:inherit; border-radius:7px; }
+input { border:1px solid #bfcfc1; height:45px; padding:0 12px; width:100%; color:#182e24; background:#fcfdf9; }
+button { cursor:pointer; font-weight:600; }
+button[type=submit] { width:100%; padding:11px; color:white; background:#164f42; border:0; margin-top:8px; }
+button[type=submit]:hover { background:#0f3a31; }
+button[type=button] { background:transparent; border:0; padding:5px 0; color:#16533f; text-decoration:underline; text-underline-offset:4px; }
+:focus-visible { outline:3px solid #37866b; outline-offset:2px; }
+button:disabled { cursor:wait; opacity:.6; }
+#status { color:#853f32; margin:8px 0; font-size:14px; }
+#status:empty { min-height:4px; }
+@media(max-width:700px) {
+  body { padding:16px; }
+  main { width:min(460px,100%); min-height:0; grid-template-columns:1fr; border-radius:14px; }
+  .brand-panel { min-height:150px; padding:23px; }
+  .brand-panel .wordmark { font-size:35px; }
+  .brand-panel p { margin-top:6px; font-size:13px; }
+  .airspace { left:36%; }
+  .fold { width:66%; top:45%; }
+  .login-panel { padding:27px 24px 24px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .fold { animation:arrive .52s ease-out both; }
+  @keyframes arrive { from { opacity:0; translate:-12px 9px; } to { opacity:1; translate:0 0; } }
+}
+</style></head>
+<body><main>
+<section class="brand-panel" aria-label="TG 管家社群工作台"><div class="airspace" aria-hidden="true"><i class="orbit"></i><i class="orbit"></i><span class="fold"><i></i><i></i><i></i><i></i></span></div><div class="wordmark">TG 管家</div><p>社群工作台</p></section>
+<section class="login-panel" aria-labelledby="auth-heading"><h1 id="auth-heading">登录工作台</h1><!--setup--><form>
+<label>账号<input name="username" autocomplete="username" required maxlength="64" autofocus></label>
+<label>密码<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+<button type="submit">登录</button><p id="status" role="status"></p><button type="button">创建工作台账号</button>
+</form></section></main>
+<script>
+const form=document.querySelector('form'), submit=form.querySelector('[type=submit]'), toggle=form.querySelector('[type=button]'), statusText=document.querySelector('#status');
+let creating=false;
+toggle.onclick=()=>{
+  creating=!creating;
+  document.querySelector('h1').textContent=creating?'创建工作台账号':'登录工作台';
+  form.elements.password.autocomplete=creating?'new-password':'current-password';
+  form.elements.password.minLength=creating?8:1;
+  submit.textContent=creating?'创建并登录':'登录';
+  toggle.textContent=creating?'返回登录':'创建工作台账号';
+  statusText.textContent=creating?'密码至少 8 个字符。':'';
+};
+form.onsubmit=async e=>{
+  e.preventDefault(); submit.disabled=toggle.disabled=true;
+  statusText.textContent='正在验证…';
+  try {
+    const response=await fetch(creating?'/auth/register':'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error);
+    if(location.pathname==='/'&&!location.search)location.reload();
+    else location.replace('/'+location.hash);
+  }catch(error){statusText.textContent=error.message;submit.disabled=toggle.disabled=false;}
+};
+</script></body></html>

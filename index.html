@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#143e36">
+  <title>TG 管家 · 社群工作台</title>
+  <link rel="stylesheet" href="/community.css">
+  <link rel="stylesheet" href="/personal-chats.css">
+  <style>
+    :root{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;color:#182236;background:#f5f7fb;font-synthesis:none;text-rendering:optimizeLegibility;--line:#e5e9f2;--muted:#77839a;--blue:#3988f6;--violet:#655ef4;--green:#18b982;--panel:#fff}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}
+    .shell{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px 14px;z-index:2}.brand{display:flex;align-items:center;gap:12px;padding:4px 12px 18px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#dce9ff,#ecebff);display:grid;place-items:center;color:#5f61ea;font-weight:800;font-size:22px}.brand b{font-size:20px}.brand small{display:block;color:#9aa4b7;font-size:15px;margin-top:2px}.nav{display:grid;gap:3px;overflow:auto}.nav button{border:0;background:transparent;border-radius:10px;padding:10px 12px;text-align:left;color:#68758e;display:flex;align-items:center;gap:12px;font-size:17px}.nav button:hover{background:#f6f7fc}.nav button.active{background:#eeefff;color:#4d47dd;font-weight:650}.nav .ico{width:20px;text-align:center;font-size:20px}.nav .group{border-top:1px solid var(--line);margin-top:7px;padding-top:9px}.sidebar-foot{margin-top:auto;display:grid;gap:8px;padding:10px 4px 0}.statusbox{padding:12px;border:1px solid #e5ebf6;border-radius:12px;background:#fafbfe;color:#78849b;font-size:15px;line-height:1.5}.statusbox strong{display:block;color:#34415b;font-size:16px;margin-bottom:3px}.main{min-width:0}.topbar{height:68px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:1;backdrop-filter:blur(12px)}.crumb{font-size:17px;color:#738099}.right-tools{display:flex;align-items:center;gap:12px}.global-search{width:min(320px,35vw);border:1px solid var(--line);background:#f8f9fc;border-radius:9px;padding:9px 12px;color:#34415b}.avatar{width:34px;height:34px;border-radius:50%;background:#e7edff;color:#5658da;display:grid;place-items:center;font-weight:700}.content{max-width:1500px;padding:27px 32px 48px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}.pagehead h1{font-size:28px;margin:0 0 6px}.pagehead p{font-size:16px;color:var(--muted);margin:0}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #dce2ed;border-radius:8px;background:#fff;color:#46536d;padding:9px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:16px}.btn:hover{border-color:#9ab8f4;color:#256ed0}.btn.primary{border-color:var(--violet);background:var(--violet);color:white}.btn.ghost{background:#f4f6fa}.btn.danger{color:#d4515b}.btn.small{padding:6px 9px;font-size:15px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat{padding:17px 18px}.stat-label{font-size:15px;color:var(--muted)}.stat-value{font-size:30px;font-weight:700;margin-top:8px}.stat-note{font-size:14px;color:#a2aabc;margin-top:5px}.panel{padding:19px 20px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panel-title h2{font-size:19px;margin:0}.panel-title small{font-size:15px;color:var(--muted)}.twocol{grid-template-columns:1.5fr 1fr}.activity{display:grid;gap:0}.activity-row{display:flex;gap:12px;padding:13px 0;border-top:1px solid #eff1f6;align-items:center}.activity-dot{width:9px;height:9px;border-radius:50%;background:#82aaff;flex:none}.activity-row div{font-size:16px}.activity-row small{display:block;color:#9aa4b5;margin-top:4px;font-size:14px}.notice{border:1px solid #dceaff;background:#f4f8ff;color:#586b89;border-radius:9px;padding:12px 14px;font-size:15px;line-height:1.6}.filters{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:#f7f8fb;border-radius:10px;padding:11px;margin-bottom:14px}.field{border:1px solid #dce2eb;background:#fff;border-radius:7px;padding:9px 10px;color:#52617b;min-width:122px}.field.search{min-width:220px;flex:1}.check{display:inline-flex;align-items:center;gap:7px;color:#61708a;font-size:15px;white-space:nowrap}.check input{accent-color:var(--blue)}.tablewrap{overflow:auto;border:1px solid #edf0f5;border-radius:9px}.table{width:100%;border-collapse:collapse;min-width:760px}.table th{text-align:left;font-size:14px;color:#8c97aa;background:#fbfcfe;padding:12px 13px;font-weight:600}.table td{padding:12px 13px;border-top:1px solid #edf0f5;font-size:15px;color:#52617a;vertical-align:middle}.table tr:hover td{background:#fcfdff}.name{font-weight:650;color:#35435d;font-size:16px}.sub{font-size:14px;color:#94a0b4;margin-top:4px}.tag{display:inline-flex;padding:4px 7px;border-radius:5px;background:#edf8f2;color:#28a776;font-size:13px;margin:1px 3px 1px 0}.tag.gray{background:#f0f2f6;color:#79859a}.tag.blue{background:#edf4ff;color:#4385df}.tag.orange{background:#fff4e8;color:#dc8a36}.avatar-sm{width:32px;height:32px;border-radius:10px;background:#e7f8f1;color:#16a777;display:grid;place-items:center;font-weight:700}.rowname{display:flex;align-items:center;gap:10px}.pagination{display:flex;align-items:center;justify-content:space-between;color:#78849a;font-size:15px;padding:13px 2px}.pagination div{display:flex;gap:5px;align-items:center}.pagination button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 9px;color:#63718a}.pagination button.active{background:#428bf5;border-color:#428bf5;color:#fff}.empty{text-align:center;padding:42px 20px;color:#8e99ac;font-size:16px}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px}.tab{border:0;background:none;padding:10px 12px;color:#8490a3;font-size:16px;border-bottom:2px solid transparent}.tab.active{color:#554de8;border-color:#655ef4;font-weight:650}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.formrow{display:grid;gap:6px}.formrow label{font-size:15px;color:#64718a}.formrow.full{grid-column:1/-1}textarea.field{min-height:110px;resize:vertical}.callout{padding:14px 15px;border-radius:9px;background:#fbf8ed;border:1px solid #f4e8bd;color:#8a7545;font-size:15px;line-height:1.6}.taskstate{font-size:14px;color:#268f69}.taskstate.draft{color:#8893a6}.mobile-toggle{display:none}.modal-backdrop{position:fixed;inset:0;background:#151c2d66;z-index:5;display:none;align-items:center;justify-content:center;padding:15px}.modal-backdrop.open{display:flex}.modal{width:min(520px,100%);background:#fff;border-radius:13px;padding:20px;box-shadow:0 20px 60px #141b2c30}.modal h3{margin:0 0 7px;font-size:20px}.modal p{font-size:15px;color:#78849a;line-height:1.6}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;transition:.2s;background:#1f2a40;color:white;padding:10px 15px;border-radius:8px;font-size:15px;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:1100px){.shell{grid-template-columns:224px minmax(0,1fr)}.content{padding:23px 20px}.stats{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}}
+    @media(max-width:700px){.shell{display:block}.sidebar{position:fixed;left:-260px;width:248px;transition:left .2s;box-shadow:8px 0 28px #18223612}.sidebar.open{left:0}.mobile-toggle{display:inline-flex}.topbar{padding:0 14px;height:58px}.crumb{display:none}.global-search{width:min(55vw,250px)}.content{padding:19px 13px 35px}.pagehead{display:block}.pagehead .actions{margin-top:14px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:24px}.panel{padding:14px}.formgrid{grid-template-columns:1fr}.formrow.full{grid-column:auto}.filters .field.search{min-width:100%;flex-basis:100%}.right-tools{gap:8px}}
+    .modal{max-height:calc(100dvh - 30px);overflow:auto}.modal-actions{flex-wrap:wrap}.personal-profile{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;font-size:16px}.personal-profile dt{color:var(--muted)}.personal-profile dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.personal-feedback{min-height:1.2em;margin-top:10px}.personal-results:not(:empty){margin-top:14px;border-top:1px solid var(--line)}.personal-result{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.personal-result a{color:var(--blue)}#userAccountsPanel .actions{margin-top:0}#personalDraftOutput[hidden]{display:none}
+    #qrLoginDialog [hidden]{display:none!important}.personal-qr-box{width:min(240px,100%);aspect-ratio:1;margin:15px auto 0;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;color:#54627a;font-size:16px;overflow:hidden}.personal-qr-box img{width:100%;height:auto;display:block;image-rendering:pixelated}#qrFeedback:not(:empty){font-variant-numeric:tabular-nums}
+    :root{font-size:18px;line-height:1.45}
+    .nav{min-height:0}.nav button .ico,.avatar{flex:none}
+    .panel-title{flex-wrap:wrap;gap:8px 12px}
+    .formrow{min-width:0}.formrow .field{width:100%;min-width:0}
+    .toast{max-width:calc(100% - 30px);overflow-wrap:anywhere}
+    .shell .nav button{min-height:39px;font-size:18px;color:#485672}
+    .shell .nav button.active{color:#4039c5}
+    .brand small{color:#63718b}
+    .topbar .global-search{font-size:17px}
+    .content:is([data-view="accounts"],[data-view="subscribers"]) .pagehead h1{font-size:30px}
+    .content:is([data-view="accounts"],[data-view="subscribers"]) .pagehead p:empty{display:none}
+    .content:is([data-view="accounts"],[data-view="subscribers"]) :is(.pagehead p,.empty){font-size:18px;color:#5b6880}
+    .content:is([data-view="accounts"],[data-view="subscribers"]) :is(.panel-title h2,.notice-list-head h2){font-size:22px}
+    .content:is([data-view="accounts"],[data-view="subscribers"]) :is(.btn,.field,.notice,.table td,.community-tabs button){font-size:18px}
+    .content:is([data-view="accounts"],[data-view="subscribers"]) :is(.btn.small,.table th,.formrow label,.sub,.panel-title small,.tag){font-size:16px}
+    .content:is([data-view="accounts"],[data-view="subscribers"]) :is(.table th,.sub){color:#5b6880}
+    #userAccountsPanel .name{font-size:19px;overflow-wrap:anywhere}
+    #userAccountsPanel .sub{overflow-wrap:anywhere}
+    #userAccountsPanel td:first-child{width:25%}
+    #userAccountsPanel td:nth-child(2) .tag{white-space:nowrap}
+    #userAccountsPanel td:last-child{width:46%}
+    @media(max-width:1040px){
+      #userAccountsPanel .table{min-width:0;display:block}
+      #userAccountsPanel thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      #userAccountsPanel tbody{display:block}
+      #userAccountsPanel tbody tr{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:10px 16px;padding:12px}
+      #userAccountsPanel tbody tr+tr{border-top:1px solid var(--line)}
+      #userAccountsPanel tbody td{border:0;padding:0;min-width:0;overflow-wrap:anywhere}
+      #userAccountsPanel td:first-child,#userAccountsPanel td:last-child{grid-column:1/-1;width:auto}
+      #userAccountsPanel .avatar-sm{flex:none}
+    }
+    @media(max-width:700px){
+      .topbar{gap:8px}.right-tools{min-width:0}.global-search{min-width:0}
+      .panel-title small{overflow-wrap:anywhere}
+    }
+  </style>
+</head>
+<body class="work-theme">
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark"><svg class="ws-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><use href="/lucide-sprite.svg#send"></use></svg></span><div><b>TG 管家</b><small>社群工作台</small></div></div>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <div class="nav-section"><div class="nav-label">工作空间</div>
+        <button data-view="dashboard" data-icon="layout-dashboard" class="active">仪表盘</button>
+        <button data-view="accounts" data-icon="user-round">TG 账号</button>
+        <button data-view="personal-chats" data-icon="message-circle">消息中心</button>
+        <button data-view="tasks" data-icon="list-checks">任务中心</button>
+      </div>
+      <div class="nav-section"><div class="nav-label">消息运营</div>
+        <button data-view="messages" data-icon="send">群发消息</button>
+        <button data-view="subscribers" data-icon="mail-plus">批量私发</button>
+        <button data-view="bulk-invite" data-icon="user-plus">批量拉人</button>
+        <button data-view="ai-chat" data-icon="messages-square">AI 炒群</button>
+      </div>
+      <div class="nav-section"><div class="nav-label">社群管理</div>
+        <button data-view="personal-groups" data-icon="users">已加入群组</button>
+        <button data-view="directory" data-icon="search">找群目录</button>
+      </div>
+      <div class="nav-section"><div class="nav-label">系统配置</div>
+        <button data-view="models" data-icon="brain">AI 模型</button>
+        <button data-view="settings" data-icon="settings">设置</button>
+      </div>
+    </nav>
+    <div class="sidebar-foot"><div class="account-dock"><span class="account-icon" aria-hidden="true"><svg class="ws-icon"><use href="/lucide-sprite.svg#user-round"></use></svg></span><span id="workspace-user"></span><button class="btn small" type="button" id="workspace-logout">退出登录</button></div></div>
+  </aside>
+  <button class="nav-scrim" type="button" aria-label="关闭导航" tabindex="-1"></button>
+  <main class="main">
+    <header class="topbar">
+      <div class="right-tools"><button type="button" class="btn mobile-toggle" id="menuBtn" aria-controls="sidebar" aria-expanded="false" aria-label="打开导航"><svg class="ws-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><use href="/lucide-sprite.svg#menu"></use></svg></button><span class="crumb" id="crumb">工作台 / 仪表盘</span></div>
+      <div class="right-tools"><label class="workspace-search"><svg class="ws-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><use href="/lucide-sprite.svg#search"></use></svg><input class="global-search" id="globalSearch" placeholder="搜索群组目录" aria-label="搜索群组目录"></label><button class="workspace-settings" type="button" data-go="settings" aria-label="工作区设置" title="工作区设置"><svg class="ws-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><use href="/lucide-sprite.svg#settings"></use></svg></button></div>
+    </header>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
+<!--workspace-bootstrap-->
+<script src="/workspace-storage.js"></script>
+<script src="/model-settings.js"></script>
+<script src="/personal-accounts.js"></script>
+<script src="/personal-chats.js"></script>
+<script src="/personal-publications.js"></script>
+<script src="/group-engagement.js"></script>
+<script src="/engagement-tasks.js"></script>
+<script src="/personal-notices.js"></script>
+<script src="/multi-account-send.js"></script>
+<script src="/bulk-invite.js"></script>
+<script src="/bulk-dm.js"></script>
+<script src="/community-ui.js"></script>
+<script>
+const seedGroups=[
+ {name:'演示：开源软件与开发者交流',handle:'@opensource_chat',kind:'群组',visibility:'公开',status:'待确认',desc:'演示数据，请替换成你核实过的群组',link:'',owned:false},
+ {name:'演示：产品设计讨论区',handle:'@product_design_talk',kind:'群组',visibility:'公开',status:'待确认',desc:'演示数据，请替换成你核实过的群组',link:'',owned:false},
+ {name:'Telegram 官方频道',handle:'@telegram',kind:'频道',visibility:'公开',status:'待确认',desc:'Telegram 官方公告与产品更新',link:'https://t.me/telegram',owned:false},
+ {name:'演示：团队公告频道',handle:'@my_team_updates',kind:'频道',visibility:'私有',status:'待确认',desc:'演示数据，请替换成你管理的频道',link:'',owned:false},
+ {name:'演示：独立开发者互助',handle:'@indie_makers_hub',kind:'群组',visibility:'公开',status:'待确认',desc:'演示数据，请替换成你核实过的群组',link:'',owned:false},
+ {name:'演示：技术活动通知',handle:'@dev_events_news',kind:'频道',visibility:'公开',status:'待确认',desc:'演示数据，请替换成你核实过的频道',link:'',owned:false}
+];
+const read=(k,f)=>{try{return JSON.parse(workspaceStore.getItem(k))??f}catch{return f}};
+ let groups=read('tg-safe-groups',seedGroups),tasks=read('tg-safe-tasks',[]),drafts=read('tg-safe-drafts',[]),replyRules=read('tg-safe-reply-rules',[]),view='dashboard',filters={query:'',kind:'全部',visibility:'全部',status:'全部'};
+ let liveBots=[],liveChats={},liveJobs=[],liveState={rules:[],forwardRules:[],resources:[],messages:[],logs:[],chats:[]},liveLoadedAt=0,liveLoading=false;
+const content=document.querySelector('#content'),crumb=document.querySelector('#crumb');
+ async function api(path,options={}){let response;try{response=await fetch(path,{headers:{'Content-Type':'application/json',...(options.headers||{})},...options})}catch(error){if(error.name==='AbortError')throw error;throw new Error(`浏览器无法连接本地工作台（${location.host}），请确认服务运行并打开正确地址`)}let data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||`请求失败（${response.status}）`);return data}
+ function botName(bot){return bot.username?`@${bot.username}`:(bot.firstName||`机器人 ${bot.id}`)}
+ function chatName(chat){return chat.username?`${chat.title} · @${chat.username}`:chat.title}
+ async function loadLive(force=false){if(liveLoading||(!force&&Date.now()-liveLoadedAt<1800))return;liveLoading=true;try{liveState=await api('/api/state');liveBots=liveState.bots;liveChats=Object.fromEntries(liveBots.map(bot=>[bot.id,liveState.chats.filter(chat=>chat.botId===bot.id)]));liveJobs=liveState.jobs;liveLoadedAt=Date.now()}catch(error){if(['accounts','inbox','private-reply','messages','tasks','smart-reply','subscribers'].includes(view))toast(error.message)}finally{liveLoading=false;if(CommunityUI.has(view)){if(force||!document.querySelector('#community-view'))render();}else if(['accounts','inbox','private-reply','smart-reply'].includes(view))render()}}
+  setInterval(()=>{if(CommunityUI.has(view)){if(!document.hidden&&!document.querySelector('#modalBackdrop').classList.contains('open')&&!content.contains(document.activeElement)&&!CommunityUI.hasSelection())loadLive(true)}else if(['inbox','private-reply','smart-reply'].includes(view))loadLive(true)},4000);
+ function botStatus(bot){if(bot.lastError)return `<span class="tag orange" title="${esc(bot.lastError)}">同步异常</span>`;return `<span class="tag">运行中</span>`}
+function persist(){workspaceStore.setItem('tg-safe-groups',JSON.stringify(groups));workspaceStore.setItem('tg-safe-tasks',JSON.stringify(tasks));workspaceStore.setItem('tg-safe-drafts',JSON.stringify(drafts));workspaceStore.setItem('tg-safe-reply-rules',JSON.stringify(replyRules))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){let t=document.querySelector('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+const routes={'ai-chat':'#ai-chat',models:'#models',accounts:'#accounts','personal-chats':'#personal-chats',messages:'#broadcast',subscribers:'#private-broadcast','bulk-invite':'#bulk-invite'};
+function setView(v,{preserveHash=false}={}){if(v!==view){PersonalChats.stop();if(window.BulkInvite)BulkInvite.stop();}view=v;content.dataset.view=v;const navView=v==='inbox'?'personal-chats':v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===navView));setNavOpen(false);if(!preserveHash&&(routes[v]||hashView()))history.replaceState(null,'',routes[v]||location.pathname+location.search);render()}
+document.querySelector('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(b?.dataset.view==='personal-groups')PersonalChats.open('', 'joined');else if(b)setView(b.dataset.view)});
+for(const b of document.querySelectorAll('#nav [data-icon]'))b.insertAdjacentHTML('afterbegin',`<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/lucide-sprite.svg#${b.dataset.icon}"></use></svg>`);
+function setNavOpen(open) {
+  document.querySelector('#sidebar').classList.toggle('open', open);
+  document.querySelector('#menuBtn').setAttribute('aria-expanded', String(open));
+}
+const menuButton = document.querySelector('#menuBtn');
+menuButton.onclick = () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  setNavOpen(open);
+  if (open) document.querySelector('#nav .active')?.focus();
+};
+document.querySelector('.nav-scrim').onclick = () => { setNavOpen(false); menuButton.focus(); };
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    setNavOpen(false);
+    menuButton.focus();
+  }
+});
+matchMedia('(max-width: 700px)').addEventListener('change', () => setNavOpen(false));
+document.querySelector('#globalSearch').addEventListener('input',e=>{if(e.target.value){filters.query=e.target.value;if(view!=='directory')setView('directory');else render()}else if(view==='directory'){filters.query='';render()}});
+function heading(title, desc, actions = '') {
+  const nav = document.querySelector('#nav button.active');
+  const icon = nav?.dataset.icon || 'layout-grid';
+  return `<div class="pagehead workspace-pagehead"><div class="page-identity"><span class="page-symbol">${workspaceIcon(icon)}</span><div><h1>${title}</h1>${desc ? `<p>${desc}</p>` : ''}</div></div><div class="actions">${actions}</div></div>`;
+}
+function stat(label,val,note){return `<div class="stat"><div class="stat-label">${label}</div><div class="stat-value">${val}</div><div class="stat-note">${note}</div></div>`}
+function workspaceIcon(name) {
+  return `<svg class="ws-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><use href="/lucide-sprite.svg#${name}"></use></svg>`;
+}
+
+function overviewMetric(icon, label, value, detail, color) {
+  return `<div class="overview-metric ${color}"><div class="metric-top"><span class="metric-icon">${workspaceIcon(icon)}</span><span>${label}</span></div><strong>${value}</strong><small>${detail}</small></div>`;
+}
+
+function dashboard(){
+  crumb.textContent = '工作台 / 仪表盘';
+  const joined = groups.filter(group => group.status === '已加入').length;
+  const channels = groups.filter(group => group.kind === '频道').length;
+  const groupCount = groups.length - channels;
+  const date = new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai', year:'numeric', month:'long', day:'numeric', weekday:'long'}).format(new Date());
+  const recent = groups.slice(0, 4).map((group, index) => {
+    const channel = group.kind === '频道';
+    return `<li class="overview-resource"><span class="resource-icon ${channel ? 'is-channel' : ''}">${workspaceIcon(channel ? 'radio' : 'users-round')}</span><div class="resource-name"><strong>${esc(group.name)}</strong><small>${esc(group.handle || group.kind)} · ${esc(group.visibility)}</small></div><button type="button" class="resource-status ${group.status === '已加入' ? 'is-joined' : ''}" data-action="joined" data-idx="${index}" title="切换加入状态">${esc(group.status)}</button><button class="resource-link" type="button" data-action="open" data-idx="${index}" aria-label="打开${esc(group.name)}链接" title="打开链接" ${group.link ? '' : 'disabled'}>${workspaceIcon('arrow-up-right')}</button></li>`;
+  }).join('');
+  const activity = tasks.slice(-4).reverse().map(task => `<div class="activity-row"><span class="activity-dot"></span><div>${esc(task.title)}<small>${esc(task.created)} · ${esc(task.state)}</small></div></div>`).join('');
+  content.innerHTML = `<div class="overview">
+    <section class="overview-hero">
+      <div class="hero-copy"><div class="hero-date">${workspaceIcon('calendar-days')}<time>${date}</time></div><h1>社群工作台</h1>
+        <p>管理群组、会话与发送任务。</p>
+        <div class="actions"><button type="button" class="btn hero-primary" data-action="add-group">${workspaceIcon('plus')}新增群组资源</button><button type="button" class="btn hero-secondary" data-go="personal-chats">${workspaceIcon('messages-square')}打开消息中心</button></div>
+      </div>
+      <div class="flight-art" aria-hidden="true"><i class="flight-ring ring-one"></i><i class="flight-ring ring-two"></i><i class="flight-ring ring-three"></i><i class="flight-node node-one"></i><i class="flight-node node-two"></i><i class="flight-node node-three"></i><div class="paper-plane"><i></i><i></i><i></i><i></i></div></div>
+    </section>
+    <section class="overview-metrics" aria-label="工作区统计">
+      ${overviewMetric('folders','目录资源',groups.length,'群组与频道合计','indigo')}
+      ${overviewMetric('circle-check','已加入',joined,'手动确认的资源','mint')}
+      ${overviewMetric('square-pen','公告草稿',drafts.length,'当前账号已保存','peach')}
+      ${overviewMetric('list-checks','任务记录',tasks.length,'本地任务合计','sky')}
+    </section>
+    <div class="overview-columns">
+      <section class="panel overview-panel"><div class="overview-title"><h2>最近群组</h2><button class="overview-more" data-go="directory">查看目录 ${workspaceIcon('arrow-right')}</button></div>
+        ${recent ? `<ul class="resource-list">${recent}</ul>` : '<p class="overview-empty">目录还没有资源，可以在上方新增群组。</p>'}
+      </section>
+      <section class="panel overview-panel distribution"><div class="overview-title"><h2>资源分布</h2></div>
+        <div class="distribution-body"><div class="distribution-ring ${groups.length ? '' : 'no-data'}" style="--group-share:${groups.length ? groupCount/groups.length*100 : 0}%"><div><strong>${groups.length}</strong><small>资源总数</small></div></div>
+          <dl class="distribution-key"><div><dt>群组</dt><dd>${groupCount}</dd></div><div><dt>频道</dt><dd>${channels}</dd></div></dl>
+        </div>
+      </section>
+    </div>
+    <section class="panel overview-panel recent-tasks"><div class="overview-title"><h2>最近任务</h2><button class="overview-more" data-go="tasks">任务中心 ${workspaceIcon('arrow-right')}</button></div>
+      ${activity || `<div class="overview-empty">${workspaceIcon('inbox')} 暂无本地任务记录</div>`}
+    </section>
+  </div>`;
+}
+function directory() {
+  crumb.textContent = '工作台 / 群组目录';
+  function selectFilter(id, label, values, current) {
+    return `<label class="catalog-filter"><span>${label}</span><select class="field" id="${id}">${['全部', ...values].map(value => `<option${value === current ? ' selected' : ''}>${value}</option>`).join('')}</select></label>`;
+  }
+  content.innerHTML = heading('群组目录', '整理你已知或已获授权的群组和频道',
+    `<button class="btn" data-action="import">${workspaceIcon('upload')}导入 CSV</button><button class="btn primary" data-action="add-group">${workspaceIcon('plus')}新增资源</button>`) +
+    `<section class="catalog"><div class="panel catalog-controls">
+      <label class="catalog-search">${workspaceIcon('search')}<input type="search" id="directoryQuery" value="${esc(filters.query)}" placeholder="搜索名称、用户名或简介" aria-label="搜索目录资源"></label>
+      ${selectFilter('kindFilter','资源类型',['群组','频道'],filters.kind)}
+      ${selectFilter('visFilter','可见性',['公开','私有'],filters.visibility)}
+      ${selectFilter('statusFilter','加入状态',['已加入','待确认'],filters.status)}
+    </div><div class="catalog-list-head"><h2>目录资源 <span id="catalogCount" aria-live="polite"></span></h2><button class="btn small" data-action="export">${workspaceIcon('download')}导出 CSV</button></div>
+    <div class="catalog-cards" id="catalogRows"></div></section>`;
+
+  function drawResources() {
+    const query = filters.query.trim().toLowerCase();
+    const matches = [];
+    groups.forEach((group, index) => {
+      if ((query && ![group.name, group.handle, group.desc].some(value => String(value || '').toLowerCase().includes(query))) ||
+          (filters.kind !== '全部' && group.kind !== filters.kind) ||
+          (filters.visibility !== '全部' && group.visibility !== filters.visibility) ||
+          (filters.status !== '全部' && group.status !== filters.status)) return;
+      const channel = group.kind === '频道';
+      const joined = group.status === '已加入';
+      matches.push(`<article class="catalog-card ${channel ? 'channel-card' : ''}">
+        <div class="catalog-identity"><span class="catalog-symbol">${workspaceIcon(channel ? 'radio' : 'users-round')}</span><div><h3>${esc(group.name)}</h3><small>${esc(group.handle || '未填写用户名')}</small></div></div>
+        <div class="catalog-meta"><span>${esc(group.kind)}</span><span>${esc(group.visibility)}</span>${group.owned ? '<span>我管理</span>' : ''}</div>
+        <p>${esc(group.desc || '暂无简介')}</p>
+        <div class="catalog-card-foot"><button class="resource-status ${joined ? 'is-joined' : ''}" data-action="joined" data-idx="${index}" aria-label="${esc(group.name)}，${joined ? '改为待确认' : '确认已加入'}" title="${joined ? '改为待确认' : '确认已加入'}">${esc(group.status)}</button><button class="catalog-open" data-action="open" data-idx="${index}" ${!group.link ? 'disabled' : ''}>打开链接 ${workspaceIcon('arrow-up-right')}</button></div>
+      </article>`);
+    });
+    document.querySelector('#catalogCount').textContent = String(matches.length);
+    document.querySelector('#catalogRows').innerHTML = matches.join('') || '<div class="panel catalog-empty">没有匹配的资源。可调整筛选条件，或新增群组资源。</div>';
+  }
+  for (const [id, field] of [['directoryQuery','query'],['kindFilter','kind'],['visFilter','visibility'],['statusFilter','status']]) {
+    const control = document.getElementById(id);
+    control.addEventListener(field === 'query' ? 'input' : 'change', () => {
+      filters[field] = control.value;
+      drawResources();
+    });
+  }
+  drawResources();
+}
+function tasksPage(){crumb.textContent='工作台 / 任务中心';let liveRows=liveJobs.map(job=>`<tr><td class="name">群组广播 #${esc(job.id)}</td><td>${job.completed}/${job.total} 个目标</td><td>${esc(new Date(job.createdAt).toLocaleString('zh-CN'))}</td><td><span class="taskstate ${job.state==='completed'?'':'draft'}">${esc(job.state)}</span></td></tr>`).join('');let localRows=tasks.slice().reverse().map(t=>`<tr><td class="name">${esc(t.title)}</td><td>${esc(t.target)}</td><td>${esc(t.created)}</td><td><span class="taskstate ${t.state==='草稿'?'draft':''}">${esc(t.state)}</span></td></tr>`).join('');content.innerHTML=heading('任务中心','查看本机服务中的广播任务和本地草稿',`<button class="btn" data-action="refresh-live">刷新状态</button><button class="btn primary" data-go="messages">＋ 新建广播</button>`)+`<section class="panel"><div class="panel-title"><h2>Telegram 广播任务</h2><small>任务进度保存在当前账号</small></div>${liveRows?`<div class="tablewrap"><table class="table"><thead><tr><th>任务</th><th>进度</th><th>创建时间</th><th>状态</th></tr></thead><tbody>${liveRows}</tbody></table></div>`:'<div class="empty">还没有实际广播任务。</div>'}</section><section class="panel" style="margin-top:16px"><div class="panel-title"><h2>本地草稿</h2><small>已保存到当前账号</small></div>${localRows?`<div class="tablewrap"><table class="table"><thead><tr><th>任务名称</th><th>目标范围</th><th>创建时间</th><th>状态</th></tr></thead><tbody>${localRows}</tbody></table></div>`:'<div class="empty">暂无本地草稿。</div>'}</section>`;loadLive()}
+function messages(){crumb.textContent='工作台 / 群组广播';let botOptions=liveBots.map(bot=>`<option value="${esc(bot.id)}">${esc(botName(bot))}</option>`).join('');content.innerHTML=heading('群组广播','向已同步、已授权的群组或频道发布公告',`<button class="btn" data-action="refresh-live">同步目标</button><button class="btn" data-go="accounts">管理机器人</button>`)+`<div class="grid twocol"><section class="panel"><div class="panel-title"><h2>创建广播任务</h2><small>服务端按间隔逐个发送</small></div>${liveBots.length?`<form id="broadcastForm"><div class="formgrid"><div class="formrow"><label for="broadcastBot">发送机器人</label><select class="field" id="broadcastBot">${botOptions}</select></div><div class="formrow"><label for="broadcastDelay">发送间隔（毫秒）</label><input class="field" id="broadcastDelay" type="number" min="800" max="10000" value="1200"></div><div class="formrow"><label for="broadcastSchedule">定时发送（可选）</label><input class="field" id="broadcastSchedule" type="datetime-local"></div><div class="formrow full"><label for="broadcastText">公告内容</label><div class="actions"><button class="btn small" type="button" data-action="ai-draft">AI 生成草稿</button></div><textarea class="field" id="broadcastText" maxlength="4096" required placeholder="输入公告内容"></textarea></div><div class="formrow full"><label>发送目标</label><div id="broadcastTargets" class="tablewrap"></div></div><div class="formrow full"><label class="check"><input type="checkbox" id="broadcastAuthorized" required>我确认这些目标属于我管理或已明确授权的群组 / 频道</label></div><div class="formrow full"><button class="btn primary" type="submit">创建广播任务</button></div></div></form>`:'<div class="empty">还没有连接 Bot。先在“TG 账号”中添加一个由 BotFather 创建的机器人。</div>'}</section><section class="panel"><div class="panel-title"><h2>使用边界</h2></div><div class="callout">这里发送的是 Bot API 群组 / 超级群组 / 频道公告。机器人必须已经加入目标，并拥有发言权限；系统不会自动加群、抓取成员，也不会向陌生人批量私信。</div><div style="height:12px"></div><div class="notice">AI 只生成草稿，点击创建任务后仍需要你确认目标和内容。服务端不会把 Bot Token 发给 AI。</div></section></div>`;function drawTargets(){let botId=document.querySelector('#broadcastBot')?.value,rows=(liveChats[botId]||[]).filter(chat=>['group','supergroup','channel'].includes(chat.type));document.querySelector('#broadcastTargets').innerHTML=rows.length?`<table class="table"><thead><tr><th></th><th>目标</th><th>类型</th><th>最近消息</th></tr></thead><tbody>${rows.map(chat=>`<tr><td><input type="checkbox" class="broadcast-chat" value="${esc(chat.id)}"></td><td class="name">${esc(chatName(chat))}</td><td><span class="tag blue">${esc(chat.type)}</span></td><td>${esc(chat.lastMessage||'暂无消息')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">该机器人还没有同步到群组或频道。先把 Bot 加入目标并发送一条消息，再点击“同步目标”。</div>'}document.querySelector('#broadcastBot')?.addEventListener('change',drawTargets);drawTargets();document.querySelector('#broadcastForm')?.addEventListener('submit',async e=>{e.preventDefault();let ids=[...document.querySelectorAll('.broadcast-chat:checked')].map(x=>x.value);if(!ids.length){toast('至少选择一个群组或频道');return}try{await api('/api/broadcast',{method:'POST',body:JSON.stringify({botId:document.querySelector('#broadcastBot').value,chatIds:ids,text:document.querySelector('#broadcastText').value,delayMs:Number(document.querySelector('#broadcastDelay').value),scheduleAt:document.querySelector('#broadcastSchedule').value?new Date(document.querySelector('#broadcastSchedule').value).toISOString():null})});toast('广播任务已创建');setView('tasks')}catch(error){toast(error.message)}});loadLive()}
+function accounts(){crumb.textContent='工作台 / 账号连接';let cards=liveBots.map(bot=>`<tr><td><div class="name">${esc(botName(bot))}</div><div class="sub">${esc(bot.firstName||'Telegram Bot')}</div></td><td>${botStatus(bot)}</td><td>${bot.chatCount} 个会话</td><td>${bot.lastSyncAt?esc(new Date(bot.lastSyncAt).toLocaleTimeString('zh-CN')):'等待同步'}</td><td><div class="actions"><button class="btn small" data-action="sync-bot" data-bot-id="${esc(bot.id)}">立即同步</button><button class="btn small danger" data-action="remove-bot" data-bot-id="${esc(bot.id)}">断开</button></div></td></tr>`).join('');content.innerHTML=heading('TG 账号','管理个人 Telegram 账号和机器人连接',`<button class="btn" data-action="refresh-live">刷新</button>`)+`<section class="panel" id="userAccountsPanel"><div class="panel-title"><h2>个人 Telegram 账号</h2></div><div class="empty">正在检查个人账号连接…</div></section><div class="bot-workspace"><section class="panel bot-connect"><div class="panel-title"><h2>添加机器人</h2><small>Token 不保存到浏览器</small></div><form id="botForm"><div class="formgrid"><div class="formrow full"><label for="botToken">Bot Token</label><input class="field" id="botToken" type="password" autocomplete="off" required placeholder="例如 123456789:AA..."></div><div class="formrow full"><button class="btn primary" type="submit">验证并连接</button></div></div></form></section><section class="panel bot-connections"><div class="panel-title"><h2>已连接机器人</h2><small>${liveBots.length} 个</small></div>${cards?`<div class="tablewrap"><table class="table"><thead><tr><th>机器人</th><th>状态</th><th>已同步会话</th><th>最近同步</th><th>操作</th></tr></thead><tbody>${cards}</tbody></table></div>`:'<div class="empty">还没有连接机器人。</div>'}</section></div>`;document.querySelector('#botForm').onsubmit=async e=>{e.preventDefault();let token=document.querySelector('#botToken').value.trim();try{await api('/api/bots',{method:'POST',body:JSON.stringify({token})});document.querySelector('#botToken').value='';toast('机器人已连接');await loadLive(true)}catch(error){toast(error.message)}};loadLive()}
+
+function inbox(){crumb.textContent='工作台 / 消息中心 / Bot 消息';let rows=Object.entries(liveChats).flatMap(([botId,chats])=>chats.map(chat=>({botId,chat}))).sort((a,b)=>(b.chat.lastDate||0)-(a.chat.lastDate||0));content.innerHTML=heading('Bot 消息','查看机器人已收到的消息，并回复主动联系的用户',`<button class="btn" data-go="personal-chats">个人会话</button><button class="btn" data-action="refresh-live">同步消息</button>`)+`<section class="panel"><div class="panel-title"><h2>已同步会话</h2><small>${rows.length} 个</small></div>${rows.length?`<div class="tablewrap"><table class="table"><thead><tr><th>机器人</th><th>会话</th><th>类型</th><th>最近消息</th><th>操作</th></tr></thead><tbody>${rows.map(({botId,chat})=>`<tr><td>${esc(botName(liveBots.find(bot=>bot.id===botId)||{id:botId}))}</td><td class="name">${esc(chatName(chat))}</td><td><span class="tag blue">${esc(chat.type)}</span></td><td>${esc(chat.lastMessage||'暂无文字消息')}</td><td><button class="btn small" data-action="reply-chat" data-bot-id="${esc(botId)}" data-chat-id="${esc(chat.id)}" data-chat-title="${esc(chat.title)}">回复</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">还没有同步到会话。请把机器人加入群组，或让用户先向机器人发送消息。</div>'}</section>`;loadLive()}
+function privateReply(){let rows=Object.entries(liveChats).flatMap(([botId,chats])=>chats.filter(chat=>chat.type==='private'&&chat.inbound).map(chat=>({botId,chat})));panelPage('私聊回复','只回复主动联系过机器人的用户',`${rows.length?`<div class="tablewrap"><table class="table"><thead><tr><th>机器人</th><th>用户</th><th>最近消息</th><th>订阅</th><th>操作</th></tr></thead><tbody>${rows.map(({botId,chat})=>`<tr><td>${esc(botName(liveBots.find(bot=>bot.id===botId)||{id:botId}))}</td><td class="name">${esc(chatName(chat))}</td><td>${esc(chat.lastMessage||'暂无')}</td><td>${chat.subscribed?'<span class="tag">已同意</span>':'<span class="tag gray">未标记</span>'}</td><td><button class="btn small" data-action="reply-chat" data-bot-id="${esc(botId)}" data-chat-id="${esc(chat.id)}" data-chat-title="${esc(chat.title)}">回复</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">没有可回复的主动私聊会话。</div>'}<div class="callout" style="margin-top:14px">此页面不提供个人账号批量私信。机器人只能回复先联系它的用户。</div>`);loadLive()}
+function settings(){crumb.textContent='工作台 / 设置';content.innerHTML=heading('设置','本地数据与安全选项')+`<section class="panel"><div class="panel-title"><h2>数据管理</h2></div><p style="font-size:16px;color:#738099">目录草稿保存在浏览器；机器人、会话、规则和任务保存在服务端 data/state.json，Token 使用 data/master.key 加密。</p><div class="actions"><button class="btn" data-action="export">导出群组 CSV</button><button class="btn danger" data-action="clear">清空浏览器目录</button></div></section><section class="panel" style="margin-top:16px"><div class="callout">不要把 data/master.key、data/state.json 或 Bot Token 发给第三方。内网部署前请设置固定的 TG_MASTER_KEY，并在反向代理层增加登录认证。</div></section>`}
+function panelPage(title,desc,body){crumb.textContent='工作台 / '+title;content.innerHTML=heading(title,desc)+`<section class="panel">${body}</section>`}
+function smartReply(){let rules=liveState.rules||[];panelPage('智能回复','按机器人、关键词或正则规则自动回复主动消息',`<div class="panel-title"><h2>回复规则</h2><button class="btn primary" data-action="add-rule">＋ 新增规则</button></div>${rules.length?`<div class="tablewrap"><table class="table"><thead><tr><th>机器人</th><th>匹配</th><th>回复内容</th><th>范围</th><th>状态</th><th>操作</th></tr></thead><tbody>${rules.map(rule=>`<tr><td>${esc(botName(liveBots.find(bot=>bot.id===rule.botId)||{id:rule.botId}))}</td><td><span class="tag blue">${esc(rule.matchType)}</span> ${esc(rule.pattern)}</td><td>${esc(rule.response)}</td><td>${rule.onlyPrivate?'仅私聊':'私聊和群组'}</td><td>${rule.validationError?esc(rule.validationError):rule.enabled?'<span class="tag">启用</span>':'<span class="tag gray">停用</span>'}</td><td><button class="btn small danger" data-action="delete-rule" data-rule-id="${esc(rule.id)}">删除</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">还没有规则。规则只处理机器人实际收到的消息。</div>'}<div class="notice" style="margin-top:14px">自动回复只面向主动发来的消息或你管理的群组，不会主动搜索用户、批量私信或绕过 Telegram 限制。</div>`);loadLive()}
+function subscribers(){let rows=(liveState.chats||[]).filter(chat=>chat.type==='private'&&chat.inbound);panelPage('订阅通知','管理主动联系机器人并同意接收通知的用户',`${rows.length?`<div class="tablewrap"><table class="table"><thead><tr><th>用户</th><th>最近消息</th><th>订阅状态</th><th>操作</th></tr></thead><tbody>${rows.map(chat=>`<tr><td class="name">${esc(chat.title)}</td><td>${esc(chat.lastMessage||'暂无')}</td><td>${chat.subscribed?'<span class="tag">已订阅</span>':'<span class="tag gray">未订阅</span>'}</td><td><button class="btn small" data-action="toggle-subscription" data-bot-id="${esc(chat.botId)}" data-chat-id="${esc(chat.id)}" data-subscribed="${chat.subscribed?'1':'0'}">${chat.subscribed?'取消订阅':'标记已同意'}</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">暂无主动联系机器人的用户。</div>'}<div class="notice" style="margin-top:14px">只有明确同意接收通知的用户才会出现在订阅通知流程中。广播不会扩展到陌生人。</div>`);loadLive()}
+function invitations(){panelPage('邀请管理','维护由你创建和审核的邀请链接',`<div class="notice">Bot API 不提供让机器人自动加入任意群组的能力。这里保留邀请记录和人工审核状态，实际创建或撤销邀请链接需要机器人拥有管理员权限后接入对应 API。</div><div class="actions" style="margin-top:16px"><button class="btn" disabled>创建邀请链接（需管理员 API）</button><button class="btn" disabled>撤销邀请链接（需管理员 API）</button></div>`)}
+function joined(){let rows=(liveState.chats||[]).filter(chat=>['group','supergroup','channel'].includes(chat.type));panelPage('已加入群组','机器人实际已经收到更新的群组和频道',`${rows.length?`<div class="tablewrap"><table class="table"><thead><tr><th>目标</th><th>类型</th><th>机器人</th><th>权限状态</th></tr></thead><tbody>${rows.map(chat=>`<tr><td class="name">${esc(chat.title)}</td><td><span class="tag blue">${esc(chat.type)}</span></td><td>${esc(botName(liveBots.find(bot=>bot.id===chat.botId)||{id:chat.botId}))}</td><td>${esc(chat.botStatus||'已同步')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">还没有同步到群组。请把机器人手动加入目标并在群里发送一条消息。</div>'}<div class="notice" style="margin-top:14px">此页面只展示实际已加入或已收到更新的目标，不会自动加入群组。</div>`);loadLive()}
+function models(){renderModelSettings()}
+function render(){if(view==='bulk-invite'){crumb.textContent='工作台 / 批量拉人';BulkInvite.mount(content);return;}if(view==='subscribers'){crumb.textContent='工作台 / 批量私发';BulkDm.mount(content);return;}if(view==='ai-chat'){crumb.textContent='工作台 / AI 炒群';if(!content.querySelector('#ai-chat-tasks')){content.innerHTML=heading('AI 炒群','根据群内活跃程度轮流发言，被提及或回复时接话。')+'<section class="panel community-panel" id="ai-chat-tasks"></section>';EngagementTasks.mount(content.querySelector('#ai-chat-tasks'),true)}return}if(view==='personal-chats'){PersonalChats.start();return;}if(CommunityUI.has(view)){CommunityUI.render(view,{view,liveState,liveJobs,liveBots,content,crumb,heading,api,toast,showModal,closeModal,loadLive,setView,tasks});if(!liveLoadedAt&&!liveLoading)void loadLive(true);return;}({dashboard,directory,accounts,inbox,'private-reply':privateReply,settings,'smart-reply':smartReply,models}[view]||dashboard)();if(view==='accounts')loadUserAccountsPanel()}
+document.addEventListener('click',async e=>{let go=e.target.closest('[data-go]');if(go){setView(go.dataset.go);return}let b=e.target.closest('[data-action]');if(!b)return;let a=b.dataset.action,idx=Number(b.dataset.idx);if(a==='open'){let g=groups[idx];if(g?.link&&isTelegramLink(g.link))window.open(g.link,'_blank','noopener,noreferrer');else toast('仅支持有效的 t.me 链接')}if(a==='joined'){let g=groups[idx];g.status=g.status==='已加入'?'待确认':'已加入';persist();render()}if(a==='add-group')showGroupForm();if(a==='import')showImport();if(a==='export')exportCsv();if(a==='clear')showConfirm();if(a==='refresh-live')await loadLive(true);if(a==='sync-bot'){try{await api(`/api/bots/${b.dataset.botId}/sync`,{method:'POST'});toast('同步完成');await loadLive(true)}catch(error){toast(error.message)}}if(a==='remove-bot'){if(!confirm('断开这个机器人？服务端将立即忘记它的 Token 和会话缓存。'))return;try{await api(`/api/bots/${b.dataset.botId}`,{method:'DELETE'});toast('机器人已断开');await loadLive(true)}catch(error){toast(error.message)}}if(a==='reply-chat')showReplyModal(b.dataset.botId,b.dataset.chatId,b.dataset.chatTitle);if(a==='add-rule')showRuleModal();if(a==='delete-rule'){try{await api(`/api/rules/${b.dataset.ruleId}`,{method:'DELETE'});toast('规则已删除');await loadLive(true)}catch(error){toast(error.message)}}if(a==='toggle-subscription'){let chat=(liveState.chats||[]).find(item=>String(item.id)===b.dataset.chatId&&String(item.botId)===b.dataset.botId);if(chat){try{await api(`/api/chats/${encodeURIComponent(chat.id)}`,{method:'PATCH',body:JSON.stringify({botId:chat.botId,subscribed:!chat.subscribed})});toast('订阅状态已更新');await loadLive(true)}catch(error){toast(error.message)}}}if(a==='ai-draft')showAIDraftModal()});
+function showModal(html,{ closeOnBackdrop = true } = {}){const backdrop=document.querySelector('#modalBackdrop');document.querySelector('#modal').innerHTML=html;backdrop.toggleAttribute('data-explicit-close',!closeOnBackdrop);backdrop.classList.add('open')};function closeModal(){const backdrop=document.querySelector('#modalBackdrop');backdrop.classList.remove('open');backdrop.removeAttribute('data-explicit-close');document.querySelector('#modal').replaceChildren()};document.querySelector('#modalBackdrop').addEventListener('click',e=>{if(e.target===e.currentTarget&&!e.currentTarget.hasAttribute('data-explicit-close'))closeModal()});
+function showReplyModal(botId,chatId,title){showModal(`<h3>回复 ${esc(title||'会话')}</h3><p>仅可回复主动联系过机器人的用户，或向机器人所在的授权群组发送消息。</p><form id="replyForm"><div class="formrow"><label>消息内容</label><textarea class="field" id="replyText" maxlength="4096" required></textarea></div><div class="modal-actions"><button class="btn" type="button" data-close>取消</button><button class="btn primary">发送</button></div></form>`);document.querySelector('#replyForm').onsubmit=async e=>{e.preventDefault();try{await api('/api/send',{method:'POST',body:JSON.stringify({botId,chatId,text:document.querySelector('#replyText').value})});closeModal();toast('消息已发送');await loadLive(true)}catch(error){toast(error.message)}}}
+function showAIDraftModal(){showModal(`<h3>AI 生成授权公告草稿</h3><p>AI 只生成建议，不会自动发送。请写清楚公告对象、事实内容和语气。</p><form id="aiDraftForm"><div class="formrow"><label>生成要求</label><textarea class="field" id="aiDraftPrompt" maxlength="4000" required placeholder="例如：为已加入我们开发者群的成员写一份中文公告，说明周六 20:00 进行维护，语气简洁，提醒提前保存工作。"></textarea></div><div class="modal-actions"><button class="btn" type="button" data-close>取消</button><button class="btn primary">生成草稿</button></div></form>`);document.querySelector('#aiDraftForm').onsubmit=async e=>{e.preventDefault();try{let result=await api('/api/ai/draft',{method:'POST',body:JSON.stringify({prompt:document.querySelector('#aiDraftPrompt').value})});closeModal();let field=document.querySelector('#broadcastText');if(field)field.value=result.text;toast('草稿已写入广播内容框，请人工检查后再发送')}catch(error){toast(error.message)}}}
+function showRuleModal(){showModal(`<h3>新增智能回复规则</h3><p>规则只处理机器人实际收到的消息，默认只对私聊生效。</p><form id="ruleForm"><div class="formgrid"><div class="formrow"><label>机器人</label><select class="field" name="botId" required>${liveBots.map(bot=>`<option value="${esc(bot.id)}">${esc(botName(bot))}</option>`).join('')||'<option value="">请先连接机器人</option>'}</select></div><div class="formrow"><label>匹配方式</label><select class="field" name="matchType"><option value="contains">包含关键词</option><option value="regex">正则表达式</option></select></div><div class="formrow full"><label>匹配内容</label><input class="field" name="pattern" required maxlength="200" placeholder="例如：价格、帮助或 ^/start$"></div><div class="formrow full"><label>回复内容</label><textarea class="field" name="response" required maxlength="4096"></textarea></div><div class="formrow"><label>冷却秒数</label><input class="field" name="cooldownSec" type="number" min="0" value="60"></div><div class="formrow"><label class="check"><input type="checkbox" name="onlyPrivate" checked>仅私聊</label></div></div><div class="modal-actions"><button class="btn" type="button" data-close>取消</button><button class="btn primary">保存规则</button></div></form></div>`);document.querySelector('#ruleForm').onsubmit=async e=>{e.preventDefault();let form=new FormData(e.target);try{await api('/api/rules',{method:'POST',body:JSON.stringify({botId:form.get('botId'),matchType:form.get('matchType'),pattern:form.get('pattern'),response:form.get('response'),cooldownSec:Number(form.get('cooldownSec')),onlyPrivate:form.has('onlyPrivate')})});closeModal();toast('规则已保存');await loadLive(true)}catch(error){toast(error.message)}}}
+function isTelegramLink(value){try{let u=new URL(value);return u.protocol==='https:'&&(u.hostname==='t.me'||u.hostname==='www.t.me')}catch{return false}}
+function showGroupForm(){showModal(`<h3>新增群组资源</h3><p>只添加你已知且可以合规访问的公开链接，加入状态由你手动确认。</p><form id="groupForm"><div class="formgrid"><div class="formrow"><label>名称</label><input class="field" name="name" required maxlength="100"></div><div class="formrow"><label>用户名 / 标识</label><input class="field" name="handle" placeholder="@username"></div><div class="formrow"><label>类型</label><select class="field" name="kind"><option>群组</option><option>频道</option></select></div><div class="formrow"><label>可见性</label><select class="field" name="visibility"><option>公开</option><option>私有</option></select></div><div class="formrow full"><label>邀请或公开链接</label><input class="field" name="link" type="url" placeholder="https://t.me/..."></div><div class="formrow full"><label>简介</label><input class="field" name="desc" maxlength="180"></div><div class="formrow full"><label class="check"><input type="checkbox" name="owned">这是我管理的群组 / 频道</label></div></div><div class="modal-actions"><button class="btn" type="button" data-close>取消</button><button class="btn primary">保存资源</button></div></form>`);document.querySelector('#groupForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),link=(f.get('link')||'').trim();if(link&&!/^https:\/\/t\.me\//i.test(link)){toast('链接请使用 https://t.me/ 格式');return}groups.unshift({name:f.get('name').trim(),handle:f.get('handle').trim(),kind:f.get('kind'),visibility:f.get('visibility'),status:'待确认',desc:f.get('desc').trim(),link,owned:f.has('owned')});persist();closeModal();render();toast('资源已添加')}}
+function parseCsvRows(text) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  text = text.replace(/^\uFEFF/, '');
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"' && quoted && text[i + 1] === '"') {
+      cell += '"';
+      i++;
+    } else if (ch === '"') {
+      quoted = !quoted;
+    } else if (!quoted && ch === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (!quoted && (ch === '\r' || ch === '\n')) {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+    } else {
+      cell += ch;
+    }
+  }
+  if (quoted) throw new Error('CSV 中存在未闭合的引号');
+  row.push(cell);
+  rows.push(row);
+  return rows.filter(cells => cells.some(value => value.trim()));
+}
+
+function importDirectoryCsv(text) {
+  const rows = parseCsvRows(text);
+  if (!rows.length) return [];
+  const first = rows[0];
+  const hasHeader = first[0].trim() === '名称' && (first[1]?.trim() === '用户名' || first[2]?.trim() === '类型');
+  const header = hasHeader ? rows.shift() : null;
+  const hasStatus = header ? header[4]?.trim() === '状态' : null;
+  return rows.filter(cells => cells[0].trim()).map(cells => {
+    // Older seven-column files omit the membership status.
+    const withStatus = hasStatus ?? (cells.length >= 8);
+    const offset = withStatus ? 5 : 4;
+    const link = (cells[offset + 1] || '').trim();
+    return {
+      name: cells[0].trim(), handle: (cells[1] || '').trim(),
+      kind: cells[2]?.trim() === '频道' ? '频道' : '群组',
+      visibility: cells[3]?.trim() === '私有' ? '私有' : '公开',
+      status: withStatus && cells[4]?.trim() === '已加入' ? '已加入' : '待确认',
+      desc: cells[offset] || '', link: isTelegramLink(link) ? link : '',
+      owned: /^(是|true|1)$/i.test((cells[offset + 2] || '').trim())
+    };
+  });
+}
+
+function showImport() {
+  showModal('<h3>导入群组 CSV</h3><p>列顺序为名称、用户名、类型、可见性、状态、简介、链接、我管理。也支持省略状态的旧版文件。</p><form id="importForm"><div class="formrow"><label>选择 CSV 文件</label><input class="field" name="file" type="file" accept=".csv,text/csv" required></div><div class="modal-actions"><button class="btn" type="button" data-close>取消</button><button class="btn primary">导入</button></div></form>');
+  document.querySelector('#importForm').onsubmit = async event => {
+    event.preventDefault();
+    const file = new FormData(event.target).get('file');
+    try {
+      const imported = importDirectoryCsv(await file.text());
+      const updated = groups.concat(imported);
+      workspaceStore.setItem('tg-safe-groups', JSON.stringify(updated));
+      groups = updated;
+      closeModal();
+      render();
+      toast('CSV 导入完成');
+    } catch (error) {
+      toast(error.message);
+    }
+  };
+}
+function exportCsv(){let csv=['名称,用户名,类型,可见性,状态,简介,链接,我管理',...groups.map(g=>[g.name,g.handle,g.kind,g.visibility,g.status,g.desc,g.link,g.owned?'是':'否'].map(v=>'"'+String(v||'').replaceAll('"','""')+'"').join(','))].join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='telegram-groups.csv';a.click();URL.revokeObjectURL(a.href)}
+function showConfirm(){showModal(`<h3>清空本地数据？</h3><p>这会删除当前浏览器中保存的群组目录、公告草稿和任务记录。</p><div class="modal-actions"><button class="btn" data-close>取消</button><button class="btn danger" id="confirmClear">清空数据</button></div>`);document.querySelector('#confirmClear').onclick=()=>{groups=[];tasks=[];drafts=[];persist();closeModal();render();toast('本地数据已清空')}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal()});
+function hashView(){return ['#broadcast-accounts','#broadcast-history','#broadcast-speakers','#broadcast-notices'].includes(location.hash)?'messages':Object.keys(routes).find(value=>routes[value]===location.hash)}
+const initialView=hashView();
+if(initialView)setView(initialView,{preserveHash:true});else render();
+window.addEventListener('hashchange',()=>{const next=hashView()||'dashboard';if(view!==next||next==='messages')setView(next,{preserveHash:true})});
+</script>
+</body>
+</html>
+
