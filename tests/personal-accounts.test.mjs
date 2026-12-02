@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import bigInt from 'big-integer';
 import { Api } from 'teleproto';
-import { cancelPhoneCode, phoneLoginStatus, requestPhoneCode } from './phone-login.mjs';
-import { accountPersona, joinPublicGroup, joinTarget, normalizeAccountIssues, normalizeAccountModules, parseTelegramCredentials, searchPublicGroups, searchTarget, tgAccountError, telegramSendError } from './personal-accounts.mjs';
+import { cancelPhoneCode, phoneLoginStatus, requestPhoneCode } from '../src/phone-login.mjs';
+import { accountPersona, joinPublicGroup, joinTarget, normalizeAccountIssues, normalizeAccountModules, parseTelegramCredentials, searchPublicGroups, searchTarget, tgAccountError, telegramSendError } from '../src/personal-accounts.mjs';
 
 const id = '9007199254740955';
 const entity = (overrides = {}) => ({ className: 'Channel', id: bigInt(id), title: 'Open Source', username: 'example_group', megagroup: true, left: true, accessHash: bigInt(98765), ...overrides });

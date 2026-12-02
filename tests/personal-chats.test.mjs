@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Api } from 'teleproto';
-import { personalDialogs, personalGroupMembers, personalGroupSpeakers, personalHistory, personalImage, personalProfile, personalPublication, personalSend } from './personal-chats.mjs';
+import { personalDialogs, personalGroupMembers, personalGroupSpeakers, personalHistory, personalImage, personalProfile, personalPublication, personalSend } from '../src/personal-chats.mjs';
 
 const user = new Api.User({ id: 123n, accessHash: 123456789n, firstName: 'Sample user' });
 const group = new Api.Channel({ id: 123n, accessHash: 987654321n, title: 'Sample group', megagroup: true });

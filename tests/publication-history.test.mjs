@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AccountError } from './personal-accounts.mjs';
-import { personalExecutionHistory, publicationHistory, recordPublication, recoverPublications } from './publication-history.mjs';
+import { AccountError } from '../src/personal-accounts.mjs';
+import { personalExecutionHistory, publicationHistory, recordPublication, recoverPublications } from '../src/publication-history.mjs';
 
 const account = { id: 'personal', label: 'QA account' };
 const input = { ids: ['-123', '-456'], title: 'QA batch', text: 'Test only', nonce: '4bc44821-b808-45e4-b506-097ae682ba72' };

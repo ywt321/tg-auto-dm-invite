@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recordBulkRun } from './bulk-history.mjs';
+import { recordBulkRun } from '../src/bulk-history.mjs';
 import {
   classifyInviteError,
   createBulkInviteRunner,
   normalizeInviteConfig,
   parseInviteGroups,
   parseInviteUsers,
-} from './bulk-invite.mjs';
+} from '../src/bulk-invite.mjs';
 
 test('parseInviteUsers parses numeric IDs, phone numbers, @usernames, and t.me links with deduplication', () => {
   const users = parseInviteUsers(`

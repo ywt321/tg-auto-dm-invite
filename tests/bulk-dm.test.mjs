@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Api } from 'teleproto';
-import { bulkExecutionHistory, bulkHistorySummary, recordBulkRun } from './bulk-history.mjs';
+import { bulkExecutionHistory, bulkHistorySummary, recordBulkRun } from '../src/bulk-history.mjs';
 import {
   parseDmTargets,
   normalizeDmConfig,
   classifyDmError,
   resolveDmTarget,
   createBulkDmRunner,
-} from './bulk-dm.mjs';
+} from '../src/bulk-dm.mjs';
 
 test('parseDmTargets parses phone numbers, @usernames, and t.me links with deduplication', () => {
   const targets = parseDmTargets(`

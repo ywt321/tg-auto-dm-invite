@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Api } from 'teleproto';
-import { engagementContext, engagementInput, generateEngagement } from './group-engagement.mjs';
-import { personalDialogs, requireEngagementGroup } from './personal-chats.mjs';
+import { engagementContext, engagementInput, generateEngagement } from '../src/group-engagement.mjs';
+import { personalDialogs, requireEngagementGroup } from '../src/personal-chats.mjs';
 
 test('engagement only accepts a group and bounded operator-authored notes', () => {
   assert.deepEqual(engagementInput({ id: '-1001', brief: ' 入门讨论 ' }), { id: '-1001', brief: '入门讨论', goal: '' });

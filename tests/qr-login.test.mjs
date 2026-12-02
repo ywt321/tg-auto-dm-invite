@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {setTimeout as delay} from 'node:timers/promises';
 import QRCode from 'qrcode';
 import {Api} from 'teleproto';
-import {telegramQrProtocol,qrLogins} from './qr-login.mjs';
+import {telegramQrProtocol,qrLogins} from '../src/qr-login.mjs';
 
 const credentials={apiId:12345,apiHash:'dummy'};
 const wait=()=>new Promise(resolve=>setImmediate(resolve));

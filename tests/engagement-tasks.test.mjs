@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { commonGroups, engagementTaskInput, engagementTasks, groupsWithAccounts, insideWindow } from './engagement-tasks.mjs';
-import { groupObservation } from './group-observation.mjs';
-import { AccountError } from './personal-accounts.mjs';
+import { commonGroups, engagementTaskInput, engagementTasks, groupsWithAccounts, insideWindow } from '../src/engagement-tasks.mjs';
+import { groupObservation } from '../src/group-observation.mjs';
+import { AccountError } from '../src/personal-accounts.mjs';
 
 const group = { id: '-100123', title: 'Test group' };
 const config = { name: 'Test task', accountIds: ['a', 'b'], groupId: group.id, brief: 'Original operator notes' };

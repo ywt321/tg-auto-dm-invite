@@ -20,7 +20,7 @@ import { createBulkInviteRunner } from './bulk-invite.mjs';
 import { createBulkDmRunner } from './bulk-dm.mjs';
 import { bulkExecutionHistory, bulkHistorySummary, recordBulkRun, recoverBulkRuns } from './bulk-history.mjs';
 
-const root = path.dirname(fileURLToPath(import.meta.url));
+const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 export async function createWorkspace(dataDir, identity) {
   const stateFile = path.join(dataDir, 'state.json');
   const keyFile = path.join(dataDir, 'master.key');
@@ -1735,7 +1735,7 @@ export async function createWorkspace(dataDir, identity) {
       }
 
       if (req.method === 'GET' && url.pathname === '/') {
-        const template = await readFile(path.join(root, 'index.html'), 'utf8');
+        const template = await readFile(path.join(publicDir, 'index.html'), 'utf8');
         const payload = JSON.stringify({identity, values:state.browserData, keys:storageKeys}).replaceAll('<','\\u003c');
         const html = template.replace('<!--workspace-bootstrap-->', () => '<script id="workspace-bootstrap" type="application/json">' + payload + '</script>');
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -1746,7 +1746,7 @@ export async function createWorkspace(dataDir, identity) {
         res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' });
         return res.end(sprite);
       }
-      if (req.method === 'GET' && ['/workspace-storage.js','/model-settings.js','/personal-accounts.js','/personal-chats.js','/personal-publications.js','/personal-notices.js','/multi-account-send.js','/group-engagement.js','/engagement-tasks.js','/bulk-invite.js','/bulk-dm.js','/personal-chats.css','/personal-chats-wallpaper.svg','/community-ui.js','/community.css'].includes(url.pathname)) { const asset = await readFile(path.join(root,url.pathname.slice(1))); res.writeHead(200, { 'Content-Type': url.pathname.endsWith('.css')?'text/css; charset=utf-8':url.pathname.endsWith('.svg')?'image/svg+xml':'text/javascript; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }); return res.end(asset); }
+      if (req.method === 'GET' && ['/workspace-storage.js','/model-settings.js','/personal-accounts.js','/personal-chats.js','/personal-publications.js','/personal-notices.js','/multi-account-send.js','/group-engagement.js','/engagement-tasks.js','/bulk-invite.js','/bulk-dm.js','/personal-chats.css','/personal-chats-wallpaper.svg','/community-ui.js','/community.css'].includes(url.pathname)) { const asset = await readFile(path.join(publicDir,url.pathname.slice(1))); res.writeHead(200, { 'Content-Type': url.pathname.endsWith('.css')?'text/css; charset=utf-8':url.pathname.endsWith('.svg')?'image/svg+xml':'text/javascript; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }); return res.end(asset); }
       return json(res, 404, { error: '接口不存在' });
     } catch (error) {
       if (error instanceof AccountError || error instanceof CommunityError) return json(res,error.status,{error:error.message});

@@ -4,7 +4,7 @@ import { createHash, pbkdf2Sync } from 'node:crypto';
 import initSqlJs from 'sql.js';
 import { IGE } from 'teleproto/crypto/IGE.js';
 import { StringSession } from 'teleproto/sessions';
-import { readSessionSelection, readSessionUpload, telegramDcAddresses } from './session-import.mjs';
+import { readSessionSelection, readSessionUpload, telegramDcAddresses } from '../src/session-import.mjs';
 
 test('Telethon imports retain the authorization key and use a trusted endpoint in the original DC', async () => {
   const SQL = await initSqlJs();

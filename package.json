@@ -1,12 +1,12 @@
 {
-  "name": "telegram-community-workspace",
+  "name": "tg-auto-dm-group-invite",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Local and intranet Telegram Bot API community workspace",
+  "description": "TG 自动私聊、批量群拉人与多账号社群运营工作台",
   "scripts": {
-    "start": "node server.mjs",
-    "check": "node --check server.mjs && node --check personal-accounts.mjs && node --check personal-accounts.js && node --check personal-chats.mjs && node --check personal-chats.js && node --check publication-history.mjs && node --check personal-publications.js && node --check group-engagement.mjs && node --check group-engagement.js && node --check engagement-tasks.mjs && node --check engagement-tasks.js && node --check notice-content.mjs && node --check personal-notices.js && node --check bulk-invite.mjs && node --check bulk-invite.js && node --check bulk-dm.mjs && node --check bulk-dm.js && node --check community-ui.js",
+    "start": "node src/server.mjs",
+    "check": "node --check src/server.mjs && node --check src/workspace-runtime.mjs && node --check src/personal-accounts.mjs && node --check public/personal-accounts.js && node --check src/personal-chats.mjs && node --check public/personal-chats.js && node --check src/publication-history.mjs && node --check public/personal-publications.js && node --check src/group-engagement.mjs && node --check public/group-engagement.js && node --check src/engagement-tasks.mjs && node --check public/engagement-tasks.js && node --check src/notice-content.mjs && node --check public/personal-notices.js && node --check src/bulk-invite.mjs && node --check public/bulk-invite.js && node --check src/bulk-dm.mjs && node --check public/bulk-dm.js && node --check public/community-ui.js",
     "test": "node --test"
   },
   "dependencies": {

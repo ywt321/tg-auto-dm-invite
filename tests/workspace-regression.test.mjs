@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 test('bot identities, lead ownership and reply rules survive a workspace restart', async t => {
   const data = await mkdtemp(path.join(tmpdir(), 'tg-workspace-regression-'));
   const fixture = new URL('./fixtures/mock-telegram.mjs', import.meta.url).href;
-  const entry = process.env.WORKSPACE_TEST_SERVER || fileURLToPath(new URL('./server.mjs', import.meta.url));
+  const entry = process.env.WORKSPACE_TEST_SERVER || fileURLToPath(new URL('../src/server.mjs', import.meta.url));
   const updatesFile = path.join(data, 'fixture-updates.json');
   await writeFile(updatesFile, '[]');
   const probe = createServer().listen(0, '127.0.0.1');

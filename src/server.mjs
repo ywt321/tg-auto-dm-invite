@@ -7,7 +7,8 @@ import { promisify } from 'node:util';
 import { createWorkspace } from './workspace-runtime.mjs';
 
 const derive = promisify(scrypt);
-const root = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const publicDir = path.join(root, 'public');
 const dataDir = path.resolve(process.env.TG_DATA_DIR || path.join(root, 'data'));
 const registry = path.join(dataDir, 'workspace-users.json');
 const sessionFile = path.join(dataDir, 'workspace-sessions.json');
@@ -166,7 +167,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (!user) {
       if (route === '/' && req.method === 'GET') {
-        const page = await readFile(path.join(root,'login.html'),'utf8');
+        const page = await readFile(path.join(publicDir,'login.html'),'utf8');
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});
         return res.end(page.replace('<!--setup-->',users.length ? '' : '<p>首次使用，请在本机创建账号以接管原工作台数据。</p>'));
       }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recordConsent, recordRequest, isSubscriber, communityCommands, groupActivity, communitySnapshot } from './community.mjs';
+import { recordConsent, recordRequest, isSubscriber, communityCommands, groupActivity, communitySnapshot } from '../src/community.mjs';
 
 test('subscription requires the user command and observes opt-out and blacklist',()=>{
   const bot={id:'1',username:'example_test_bot'}, c={id:'15',type:'private',inbound:true,subscribed:true};

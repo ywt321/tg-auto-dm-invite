@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { completeModel } from './ai-model.mjs';
+import { completeModel } from '../src/ai-model.mjs';
 
 const messages = [
   { role: 'system', content: 'Answer briefly.' },
